@@ -1,0 +1,9 @@
+# Commerce and governance
+
+Use an independent configuration, billing arrangement, datastore and provider credentials. No reuse of I-PACE owner information, identity tokens, evidence, campaign mail, production project IDs or payment data. Existing I-PACE merch POC demonstrates print-on-demand catalogue, pricing, checkout, signed payment webhooks and verified-payment fulfilment. Extract reusable elements only after reviewing licences, security and current provider docs.
+
+Start with a static, accessible, responsive landing page; consider Eleventy and Go Cloud Functions if appropriate, following the established Kanzi workflow. Use Stripe test mode and a separate Printify shop in staging. Keep provider secrets server-side, out of Git and build outputs. Validate all prices and currency server-side, quote fulfilment and postage, verify payment and signed webhooks, prevent double orders/replays, provide private order status, support cancellation/refunds and retention limits. No production deployment, live orders, ads or DNS changes without human approval.
+
+Before launch: choose appropriate legal form with competent advice (including declared community benefit, not a party-political organisation), bank/merchant account, tax treatment, defined surplus allocation, refund and delivery terms, privacy and consent, product samples and artwork rights. Financial reporting should distinguish sales, direct costs, taxes, fees, refund reserve, running costs, surplus reinvested into awareness and further direct support. Do not represent a donation, charitable status, fixed donation percentage or partnerships before verified.
+
+Human review before merge and launch; automated tests for auth, payment, fulfilment, privacy, and desktop/mobile accessibility. Document significant design decisions in numbered prompts and README. The open-source repository contains no secrets or user data.

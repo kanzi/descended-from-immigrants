@@ -1,0 +1,3 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const html=fs.readFileSync('site/index.html','utf8');
+test('draft site is accessible and navigation anchors resolve',()=>{assert.match(html,/<html lang="en-GB">/);assert.match(html,/<main id="top">/);for(const [,id] of html.matchAll(/href="#([^"]+)"/g)){assert.ok(html.includes(`id="${id}"`));}});
+test('concept has transparent funding, explicit status, and no trackers or checkout',()=>{assert.match(html,/Cover the real costs/);assert.match(html,/Raise awareness/);assert.match(html,/Help directly/);assert.match(html,/shop is not open yet/);assert.doesNotMatch(html,/<form|<script|https?:\/\//i);assert.match(html,/noindex,nofollow/);});
